@@ -26,7 +26,7 @@ tests/run_tests.py       QuickJS 엔진 자동 검증 (벡터·왕복변환·일
 tools/build_data.py      음양력/절기 데이터 생성기
 tools/make_vectors.py    교차 검증 벡터 생성기
 tools/make_icons.py      아이콘 생성기
-evidence/QA_REPORT.md    라이브 QA 리포트 + 증빙 스크린샷
+evidence/QA_REPORT.md    라이브 QA 리포트 + 증빙 스크린샷 (라이브: /evidence/QA_REPORT.md)
 ```
 
 ## 만세력 계산 기준

@@ -1,0 +1,30 @@
+== 1. 교차 검증 벡터 ==
+[PASS] 1991-10-03 14:30 (기준 생일): got 辛未 丁酉 丙午 乙未 | exp 辛未 丁酉 丙午 乙未 | KASI day True 
+[PASS] 1990-02-03 12:00 (입춘 전): got 己巳 丁丑 己亥 庚午 | exp 己巳 丁丑 己亥 庚午 | KASI day True 
+[PASS] 1990-02-04 11:00 (입춘 1시간 전): got 己巳 丁丑 庚子 壬午 | exp 己巳 丁丑 庚子 壬午 | KASI day True 
+[PASS] 1990-02-04 12:00 (입춘 후): got 庚午 戊寅 庚子 壬午 | exp 庚午 戊寅 庚子 壬午 | KASI day True 
+[PASS] 1990-02-05 12:00 (입춘 다음날): got 庚午 戊寅 辛丑 甲午 | exp 庚午 戊寅 辛丑 甲午 | KASI day True 
+[PASS] 1991-10-03 23:30 (자시): got 辛未 丁酉 丁未 庚子 | exp 辛未 丁酉 丁未 庚子 | KASI day True (자시 전환으로 KASI 달력 일진과 다름 — 정상)
+[PASS] 1992-02-04 22:30 (입춘 17분 전·해시): got 辛未 辛丑 庚戌 丁亥 | exp 辛未 辛丑 庚戌 丁亥 | KASI day True 
+[PASS] 1992-02-04 23:10 (입춘 후·자시): got 壬申 壬寅 辛亥 戊子 | exp 壬申 壬寅 辛亥 戊子 | KASI day True (자시 전환으로 KASI 달력 일진과 다름 — 정상)
+[PASS] 1990 음력 윤5월 1일 12:00: got 庚午 壬午 己未 庚午 | exp 庚午 壬午 己未 庚午 | KASI day True 
+[PASS] 2024-02-10 12:00 (설날): got 甲辰 丙寅 甲辰 庚午 | exp 甲辰 丙寅 甲辰 庚午 | KASI day True 
+[PASS] 1991-10-03 시간 모름: got 辛未 丁酉 丙午 None | exp 辛未 丁酉 丙午 None | KASI day True 
+
+== 2. 음력/양력 변환 대조 (KASI) ==
+  1990 음력 윤5.1 -> {'y': 1990, 'm': 6, 'd': 23} (expected 1990-06-23)
+  1991 윤5월 거부 OK
+  round-trip samples=127 mismatches=0
+
+== 3. 일주 대조 (KASI day gapja) ==
+  checked 120 dates across 1900–2050, mismatches=0
+
+== 4. 입춘 절입 초 단위 경계 (1990-02-04 11:14:00 KST) ==
+  PASS 1990-02-04 11:13 → 년주 己巳 (exp 己巳)
+  PASS 1990-02-04 11:14 → 년주 庚午 (exp 庚午)
+  PASS 1990-02-04 11:15 → 년주 庚午 (exp 庚午)
+
+== 5. 서머타임 보정 (1988-07-01 12:00) ==
+  dstAdjusted = True | 시주 = 丙午 (11:00 기준 午時 기대)
+
+==== RESULT: ALL PASS ====
