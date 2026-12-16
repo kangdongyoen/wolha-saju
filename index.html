@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>월하사주 — 2027 정미년 신년운세 · 정통 만세력 무료 사주</title>
+  <meta name="description" content="생년월일 하나로 정통 만세력 8글자·오행·십신과 2027 정미년 신년운세 핵심 3줄을 무료로 확인하세요. 12개월·재물·사업·애정 상세 PDF 리포트 안내.">
+  <meta name="theme-color" content="#0B1026">
+  <meta property="og:title" content="월하사주 — 2027 정미년 신년운세 · 정통 만세력">
+  <meta property="og:description" content="생년월일 하나로 정통 만세력 8글자와 2027 정미년 핵심 총운 3줄을 무료로 확인하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="topbar shell">
+    <a class="brand" href="./" aria-label="월하사주 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="29" r="15" fill="#E7C36A"/>
+        <circle cx="39" cy="23" r="13" fill="#10163a"/>
+        <circle cx="20" cy="18" r="1.6" fill="#F6EFE0"/>
+        <circle cx="47" cy="42" r="1.3" fill="#F6EFE0"/>
+        <rect x="18" y="49" width="5" height="6" rx="1.5" fill="#E7C36A"/>
+        <rect x="26" y="49" width="5" height="6" rx="1.5" fill="#7a70b0"/>
+        <rect x="34" y="49" width="5" height="6" rx="1.5" fill="#E7C36A"/>
+        <rect x="42" y="49" width="5" height="6" rx="1.5" fill="#7a70b0"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">월하사주</span>
+        <span class="brand-sub">WOLHA SAJU</span>
+      </span>
+    </a>
+    <span class="pill">2027 丁未</span>
+  </header>
+
+  <main class="shell">
+    <section class="top">
+      <div class="hero">
+        <p class="eyebrow">정통 만세력 · 절입시각 반영</p>
+        <h1>달빛 아래,<br>내 사주의 <em>2027년</em>을 읽다</h1>
+        <p class="lede">생년월일 하나로 <b>정통 만세력 8글자</b>와 <b>2027 정미년 핵심 총운 3줄</b>을 무료로 확인하세요.</p>
+        <ul class="trust">
+          <li>음력·윤달 변환</li>
+          <li>24절기 절입시각</li>
+          <li>로그인 없음</li>
+        </ul>
+      </div>
+
+      <section class="card form-card" id="input" aria-labelledby="form-title">
+        <h2 class="sr-only" id="form-title">생년월일 입력</h2>
+        <form id="saju-form" novalidate>
+          <div class="field">
+            <span class="label" id="cal-label">달력</span>
+            <div class="seg" role="radiogroup" aria-labelledby="cal-label">
+              <button type="button" class="seg-btn is-active" data-cal="solar" role="radio" aria-checked="true">양력</button>
+              <button type="button" class="seg-btn" data-cal="lunar" role="radio" aria-checked="false">음력</button>
+            </div>
+          </div>
+
+          <div class="field leap-field" id="leap-field" hidden>
+            <label class="check"><input type="checkbox" id="leap"> 윤달(閏月)에 태어났어요</label>
+            <p class="hint" id="leap-hint" hidden></p>
+          </div>
+
+          <div class="field">
+            <span class="label">생년월일</span>
+            <div class="date-row">
+              <div class="input-wrap">
+                <select id="byear" aria-label="출생 연도"></select>
+                <span class="unit">년</span>
+              </div>
+              <div class="select-wrap">
+                <select id="bmonth" aria-label="출생 월"></select>
+                <span class="unit">월</span>
+              </div>
+              <div class="select-wrap">
+                <select id="bday" aria-label="출생 일"></select>
+                <span class="unit">일</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <span class="label">태어난 시간</span>
+              <label class="check small"><input type="checkbox" id="unknown-time"> 시간 모름</label>
+            </div>
+            <div class="date-row time-row" id="time-row">
+              <div class="select-wrap">
+                <select id="bhour" aria-label="출생 시"></select>
+                <span class="unit">시</span>
+              </div>
+              <div class="select-wrap">
+                <select id="bminute" aria-label="출생 분"></select>
+                <span class="unit">분</span>
+              </div>
+            </div>
+            <p class="hint" id="time-hint">자시(23:00)부터는 다음 날 일주로 봅니다. 모르시면 ‘시간 모름’을 선택하세요.</p>
+          </div>
+
+          <div class="field">
+            <span class="label" id="gender-label">성별</span>
+            <div class="seg" role="radiogroup" aria-labelledby="gender-label">
+              <button type="button" class="seg-btn gender-btn" data-gender="f" role="radio" aria-checked="false">여성</button>
+              <button type="button" class="seg-btn gender-btn is-active" data-gender="m" role="radio" aria-checked="true">남성</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn primary big" id="submit-btn">내 사주 풀어보기 <span aria-hidden="true">→</span></button>
+          <p class="privacy">입력한 정보는 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</p>
+        </form>
+      </section>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="result-head">
+        <p class="eyebrow">만세력 결과</p>
+        <h2 id="res-title">—</h2>
+        <p class="res-sub" id="res-sub">—</p>
+        <div class="warn" id="res-warn" hidden></div>
+      </div>
+
+      <div class="card pillars-card">
+        <div class="pillars" id="pillars"></div>
+        <div class="ten-gods" id="ten-gods"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card ilju-card">
+          <p class="kicker">일주 성향</p>
+          <div class="ilju-title">
+            <span class="ilju-hanja" id="ilju-hanja">—</span>
+            <span class="ilju-kw" id="ilju-kw">—</span>
+          </div>
+          <p class="ilju-desc" id="ilju-desc">—</p>
+          <p class="small muted" id="day-master-line">—</p>
+        </div>
+
+        <div class="card elem-card">
+          <div class="card-head">
+            <p class="kicker">오행 분포</p>
+            <span class="chip" id="elem-total">8글자 기준</span>
+          </div>
+          <div id="elem-bars" class="elem-bars"></div>
+        </div>
+      </div>
+
+      <div class="card sewoon-card">
+        <div class="card-head">
+          <p class="kicker">2027 정미년 핵심 총운 <span class="free-badge">무료</span></p>
+          <span class="badge gold">丁未 · 정미년</span>
+        </div>
+        <ol class="fortune" id="fortune"></ol>
+        <div class="rel-tags" id="rel-tags"></div>
+        <ul class="rel-list" id="rel-list"></ul>
+        <p class="small muted sewoon-foot" id="sewoon-foot">—</p>
+      </div>
+
+      <div class="card paid-card" id="report">
+        <p class="kicker gold">유료 상세 리포트</p>
+        <h3 class="paid-title">2027 신년운세<br>12개월·재물·사업·애정 상세 PDF</h3>
+        <p class="price"><strong>9,900원</strong> <span class="muted">PDF · 20페이지 분량</span></p>
+        <ul class="paid-list">
+          <li><b>12개월 월별 운세</b> — 2027년 1월부터 12월까지 달마다 흐름</li>
+          <li><b>재물운</b> — 돈이 들어오는 달과 새는 달, 조심할 지출</li>
+          <li><b>사업·직장운</b> — 움직일 때와 기다릴 때, 귀인과 견제</li>
+          <li><b>애정·인간관계</b> — 인연이 열리는 달과 조심할 관계</li>
+          <li><b>2027 개운 처방</b> — 부족한 오행을 채우는 생활 조언</li>
+        </ul>
+        <div class="locked-preview" aria-hidden="true">
+          <div class="lock-rows" id="lock-rows"></div>
+          <div class="lock-overlay"><span class="lock-icon" aria-hidden="true">🔒</span> 12개월 상세 운세는 리포트에서</div>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="btn gold cta-buy" data-channel="kmong">크몽에서 구매</button>
+          <button type="button" class="btn outline cta-buy" data-channel="gumroad">검로드에서 구매</button>
+          <button type="button" class="btn soft cta-buy span2" data-channel="inquiry">문의하기</button>
+        </div>
+        <p class="small muted center">상품 페이지 오픈 전에는 문의하기로 먼저 안내드립니다.</p>
+      </div>
+
+      <div class="card share-card">
+        <p class="kicker">결과 공유</p>
+        <div class="cta-row three">
+          <button type="button" class="btn soft" id="share-link">링크 복사</button>
+          <button type="button" class="btn soft" id="share-image">이미지 복사</button>
+          <button type="button" class="btn soft" id="share-native" hidden>공유하기</button>
+        </div>
+        <p class="small muted center" id="share-hint">링크를 받은 사람도 같은 사주 결과를 바로 볼 수 있습니다.</p>
+      </div>
+
+      <div class="card basis-card">
+        <p class="kicker">월하사주 만세력 기준</p>
+        <ul class="basis-list">
+          <li>연주는 <b>입춘 절입시각</b>, 월주는 <b>12절 절입시각</b>을 한국 표준시(KST)로 반영</li>
+          <li>음력·윤달은 한국천문연구원 기준 음양력 데이터로 변환 (1900~2050년)</li>
+          <li>일주·시주는 <b>자시(23:00)</b>부터 다음 날 일주로 보는 한국 표준 만세력 관법</li>
+          <li>1987~1988년 한국 서머타임 기간 출생은 표준시로 1시간 보정</li>
+          <li>출생 시간을 모르면 시주를 제외한 6글자로 계산</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p>월하사주는 재미와 자기성찰을 위한 참고용 서비스입니다. 의료·법률·투자 등 중요한 결정의 근거로 삼지 마세요.</p>
+    <p>© 2026 월하사주 · 문의 <a href="mailto:01091433368z@gmail.com">01091433368z@gmail.com</a></p>
+  </footer>
+
+  <div class="sheet-backdrop" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="닫기">×</button>
+      <p class="kicker gold">월하사주 유료 리포트</p>
+      <h3 id="sheet-title">2027 신년운세 상세 PDF 리포트</h3>
+      <p id="sheet-desc" class="sheet-desc">—</p>
+      <div class="sheet-actions" id="sheet-actions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="text-align:center;padding:24px">만세력 계산을 위해 JavaScript를 켜 주세요.</p></noscript>
+
+  <script src="js/data-lunar.js"></script>
+  <script src="js/data-terms.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/manse.js"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

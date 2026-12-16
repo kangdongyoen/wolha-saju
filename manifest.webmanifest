@@ -1,0 +1,19 @@
+{
+  "name": "월하사주 — 2027 정미년 신년운세 · 정통 만세력",
+  "short_name": "월하사주",
+  "description": "생년월일 하나로 정통 만세력 8글자와 2027 정미년 핵심 총운 3줄을 무료로 확인하세요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B1026",
+  "theme_color": "#0B1026",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
