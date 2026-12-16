@@ -214,7 +214,7 @@
       if (!pillars[sp[1]]) return;
       var g = pillars[sp[1]].gan;
       if (g === swGan) {
-        out.push({ kind: '동일', pillar: sp[0], text: '丁(정화)과 같은 ' + GAN_HANZI[g] + ' — 같은 기운이 겹쳐 의욕과 주관이 강해지는 해', short: '천간 동기' });
+        out.push({ kind: '동일', pillar: sp[0], text: '丁(정화)와 같은 ' + GAN_HANZI[g] + ' — 같은 기운이 겹쳐 의욕과 주관이 강해지는 해', short: '천간 동기' });
       } else if (HAP_STEM[swGan] === g) {
         out.push({ kind: '합', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '와 丁이 합(丁壬合木) — 인연·협력·계약이 생기는 결합', short: '丁壬합' });
       } else if (CHUNG_STEM[swGan] === g) {
@@ -230,32 +230,32 @@
       var z = pillars[bp[1]].zhi;
       var zn = ZHI_HANZI[z];
       if (YUKHAP[swZhi] === z) {
-        out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '과 未가 육합(' + zn + '未合) — 인간관계·계약·연애에 결합운', short: zn + '未 육합' });
+        out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 육합(' + zn + '未合) — 인간관계·계약·연애에 결합운', short: zn + '未 육합' });
       }
       if (mod(z + 6, 12) === swZhi) {
-        out.push({ kind: '충', pillar: bp[0], text: bp[0] + ' ' + zn + '과 未가 충(' + zn + '未沖) — 이동·변화·갈등이 크니 말과 계약서를 조심', short: zn + '未충' });
+        out.push({ kind: '충', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 충(' + zn + '未沖) — 이동·변화·갈등이 크니 말과 계약서를 조심', short: zn + '未충' });
       }
       if (z === 11 || z === 3) {
         var complete = natalZhi.year === 11 || natalZhi.month === 11 || natalZhi.day === 11 || natalZhi.hour === 11;
         var hasMao = natalZhi.year === 3 || natalZhi.month === 3 || natalZhi.day === 3 || natalZhi.hour === 3;
         if (hasMao && complete) {
-          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '과 未가 亥卯未 삼합 목국(木局)을 이룸 — 목표 실현과 성장의 큰 흐름', short: '亥卯未 삼합' });
+          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 亥卯未 삼합 목국(木局)을 이룸 — 목표 실현과 성장의 큰 흐름', short: '亥卯未 삼합' });
         } else {
-          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '과 未가 반합(亥卯未 木局의 일부) — 인연과 협업의 기운이 열림', short: zn + '未 반합' });
+          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 반합(亥卯未 木局의 일부) — 인연과 협업의 기운이 열림', short: zn + '未 반합' });
         }
       }
       if (z === 1) {
-        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 丑과 未가 형(丑未刑) — 고집·구설·소송수를 조심하고 문서를 꼼꼼히', short: '丑未형' });
+        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 丑(축)' + josaPart('축', '과', '와') + ' 未가 형(丑未刑) — 고집·구설·소송수를 조심하고 문서를 꼼꼼히', short: '丑未형' });
       }
       if (z === 10) {
-        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 戌과 未가 형(戌未刑) — 급한 성질과 구설을 다스리며 건강을 살펴라', short: '戌未형' });
-        out.push({ kind: '파', pillar: bp[0], text: bp[0] + ' 戌과 未가 파(未戌破) — 약속·협의가 깨지지 않게 서류를 다시 확인', short: '未戌파' });
+        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 戌(술)' + josaPart('술', '과', '와') + ' 未가 형(戌未刑) — 급한 성질과 구설을 다스리며 건강을 살펴라', short: '戌未형' });
+        out.push({ kind: '파', pillar: bp[0], text: bp[0] + ' 戌(술)' + josaPart('술', '과', '와') + ' 未가 파(未戌破) — 약속·협의가 깨지지 않게 서류를 다시 확인', short: '未戌파' });
       }
       if (z === 0) {
-        out.push({ kind: '해', pillar: bp[0], text: bp[0] + ' 子와 未가 해(子未害) — 가까운 사람과 오해가 생길 수 있어 대화로 풀어라', short: '子未해' });
+        out.push({ kind: '해', pillar: bp[0], text: bp[0] + ' 子(자)' + josaPart('자', '과', '와') + ' 未가 해(子未害) — 가까운 사람과 오해가 생길 수 있어 대화로 풀어라', short: '子未해' });
       }
       if (z === 7) {
-        out.push({ kind: '동일', pillar: bp[0], text: bp[0] + ' 未가 세운 未와 겹침(伏吟) — 같은 일이 반복·심화되며 토 기운이 강해짐', short: '未未 복음' });
+        out.push({ kind: '동일', pillar: bp[0], text: bp[0] + ' 未(미)가 세운 未와 겹침(伏吟) — 같은 일이 반복·심화되며 토 기운이 강해짐', short: '未未 복음' });
       }
     });
 
@@ -433,10 +433,15 @@
     '지혜·유연·정보의 水(수) 기운'
   ];
 
-  function josa(word, withBatchim, withoutBatchim) {
+  function hasBatchim(word) {
     var code = word.charCodeAt(word.length - 1);
-    var hasBatchim = ((code - 0xac00) % 28) !== 0;
-    return word + (hasBatchim ? withBatchim : withoutBatchim);
+    return ((code - 0xac00) % 28) !== 0;
+  }
+  function josa(word, withBatchim, withoutBatchim) {
+    return word + (hasBatchim(word) ? withBatchim : withoutBatchim);
+  }
+  function josaPart(word, withBatchim, withoutBatchim) {
+    return hasBatchim(word) ? withBatchim : withoutBatchim;
   }
 
   function buildFortune(r) {
@@ -446,7 +451,7 @@
     var dayInfo = r.dayMaster;
 
     // line 1 — 세운 천간 십신
-    var line1 = '2027 정미년은 천간 丁(정화)이 일간 ' + dayInfo.hanzi + '(' + dayInfo.hangul + ')에게 「' + god + '」' + josa(god, '으로', '로').slice(god.length) + ' 들어오는 해 — ' + godInfo.cue + '의 기운이 수면 위로 올라옵니다.';
+    var line1 = '2027 정미년은 천간 丁(정화)이 일간 ' + dayInfo.hanzi + '(' + dayInfo.hangul + ')에게 「' + god + '」' + josaPart(god, '으로', '로') + ' 들어오는 해 — ' + godInfo.cue + '의 기운이 수면 위로 올라옵니다.';
 
     // line 2 — 합·충 관계
     var rel = r.relations || [];
