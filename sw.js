@@ -1,14 +1,14 @@
 /* 월하사주 service worker — app-shell cache for offline PWA */
-var VERSION = 'wolha-saju-v1.0.3';
+var VERSION = 'wolha-saju-v1.0.4';
 var ASSETS = [
   './',
   './index.html',
-  './css/style.css?v=1.0.3',
-  './js/data-lunar.js?v=1.0.3',
-  './js/data-terms.js?v=1.0.3',
-  './js/data.js?v=1.0.3',
-  './js/manse.js?v=1.0.3',
-  './js/app.js?v=1.0.3',
+  './css/style.css?v=1.0.4',
+  './js/data-lunar.js?v=1.0.4',
+  './js/data-terms.js?v=1.0.4',
+  './js/data.js?v=1.0.4',
+  './js/manse.js?v=1.0.4',
+  './js/app.js?v=1.0.4',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',

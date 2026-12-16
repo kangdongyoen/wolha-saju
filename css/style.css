@@ -152,7 +152,7 @@ button, input, select { font-family: inherit; }
 select option { color: #16162A; background: #F7F3EA; }
 .unit { position: absolute; right: 26px; color: var(--dim); font-size: 12.5px; pointer-events: none; display: none; }
 .date-row.time-row .unit { display: none; }
-.time-row { max-width: 60%; }
+.time-row { max-width: 100%; }
 #time-row.is-disabled { opacity: .38; pointer-events: none; }
 
 .check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }

@@ -420,13 +420,12 @@
       x.fillStyle = 'rgba(246,239,224,' + (0.25 + rnd() * 0.55) + ')';
       x.fill();
     }
-    // moon
-    x.beginPath(); x.arc(920, 140, 96, 0, Math.PI * 2); x.fillStyle = '#E7C36A'; x.fill();
+    // moon (top-right, clear of the pillar cards)
+    x.beginPath(); x.arc(1004, 72, 58, 0, Math.PI * 2); x.fillStyle = '#E7C36A'; x.fill();
     x.globalCompositeOperation = 'destination-out';
-    x.beginPath(); x.arc(958, 112, 86, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(1028, 53, 51, 0, Math.PI * 2); x.fill();
     x.globalCompositeOperation = 'source-over';
-    // re-fill cover circle with bg-ish
-    x.beginPath(); x.arc(958, 112, 86, 0, Math.PI * 2); x.fillStyle = '#0C1230'; x.fill();
+    x.beginPath(); x.arc(1028, 53, 51, 0, Math.PI * 2); x.fillStyle = '#0C1230'; x.fill();
 
     // header
     x.fillStyle = '#F6EFE0'; x.textBaseline = 'alphabetic';
@@ -533,9 +532,14 @@
     }
 
     // footer
+    x.strokeStyle = 'rgba(231,195,106,0.28)'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(64, 1240); x.lineTo(1016, 1240); x.stroke();
+    x.fillStyle = '#B4B3CC';
+    x.font = "600 22px 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+    x.fillText('월하사주 · 정통 만세력 · 2027 정미년 신년운세', 64, 1282);
     x.fillStyle = '#8383A4';
     x.font = "500 20px 'Noto Sans KR', sans-serif";
-    x.fillText('월하사주 · ' + (CFG.siteUrl || 'kangdongyoen.github.io/wolha-saju/'), 64, 1314);
+    x.fillText((CFG.siteUrl || 'kangdongyoen.github.io/wolha-saju/'), 64, 1316);
 
     return c;
   }
