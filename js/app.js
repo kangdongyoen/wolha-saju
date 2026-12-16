@@ -1,4 +1,4 @@
-/* 월하사주 — app UI (vanilla JS) */
+/* 월하사주 · app UI (vanilla JS) */
 (function () {
   'use strict';
 
@@ -79,7 +79,7 @@
       chk.disabled = true;
       chk.checked = false;
       hint.hidden = false;
-      hint.textContent = lp ? (y + '년은 윤' + lp + '월이 있는 해입니다 — 윤달은 ' + lp + '월에만 있습니다.') : (y + '년은 윤달이 없는 해입니다.');
+      hint.textContent = lp ? (y + '년은 윤' + lp + '월이 있는 해입니다. 윤달은 ' + lp + '월에만 있습니다.') : (y + '년은 윤달이 없는 해입니다.');
     }
   }
 
@@ -338,7 +338,7 @@
     }
     $('#rel-tags').innerHTML = tags;
     $('#rel-list').innerHTML = list;
-    $('#sewoon-foot').textContent = '세운 천간 丁 = ' + res.sewoon.god + ' · 세운 지지 未(기본기 己) = ' + res.sewoon.zhiGod + ' — 십신·합충은 원국과 세운의 실제 간지로 계산했습니다.';
+    $('#sewoon-foot').textContent = '세운 천간 丁 = ' + res.sewoon.god + ' · 세운 지지 未(기본기 己) = ' + res.sewoon.zhiGod + ' · 십신·합충은 원국과 세운의 실제 간지로 계산했습니다.';
 
     // locked preview rows (2027 monthly pillars)
     var months = window.SAJU_2027_MONTHS || [];
@@ -602,7 +602,7 @@
       $('#share-hint').textContent = '링크 복사·이미지 복사 또는 기기 공유 시트로 바로 보낼 수 있습니다.';
       nb.addEventListener('click', function () {
         if (!state.result) return;
-        navigator.share({ title: '월하사주 — 2027 정미년 신년운세', text: shareSummaryText(state.result), url: currentShareUrl() }).catch(function () {});
+        navigator.share({ title: '월하사주 · 2027 정미년 신년운세', text: shareSummaryText(state.result), url: currentShareUrl() }).catch(function () {});
       });
     }
   }

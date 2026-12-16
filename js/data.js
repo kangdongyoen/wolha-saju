@@ -1,5 +1,5 @@
 /*
- * 월하사주 — 정적 콘텐츠 데이터
+ * 월하사주 · 정적 콘텐츠 데이터
  * 60갑자 일주 성향 + 2027 정미년 월별 간지(유료 리포트 미리보기용)
  */
 (function (root) {
@@ -71,7 +71,7 @@
 
   // 2027년 양력 월별 절기 기준 월주 (유료 리포트 미리보기 잠금 카드용)
   root.SAJU_2027_MONTHS = [
-    { m: 1, gz: '辛丑', note: '입춘 전 — 丙午년의 마지막 달' },
+    { m: 1, gz: '辛丑', note: '입춘 전 · 丙午년의 마지막 달' },
     { m: 2, gz: '壬寅', note: '2/4 입춘부터 丁未년 시작' },
     { m: 3, gz: '癸卯', note: '경칩 이후' },
     { m: 4, gz: '甲辰', note: '청명 이후' },
@@ -85,7 +85,7 @@
     { m: 12, gz: '壬子', note: '대설 이후' }
   ];
 
-  // 유료 전환 설정 — 상품 URL이 생기면 여기만 채우면 됩니다.
+  // 유료 전환 설정: 상품 URL이 생기면 여기만 채우면 됩니다.
   root.SAJU_CONFIG = {
     brand: '월하사주',
     brandEn: 'WOLHA SAJU',
@@ -97,6 +97,6 @@
       email: '01091433368z@gmail.com'
     },
     siteUrl: 'https://kangdongyoen.github.io/wolha-saju/',
-    version: '1.0.4'
+    version: '1.0.5'
   };
 })(typeof window !== 'undefined' ? window : globalThis);

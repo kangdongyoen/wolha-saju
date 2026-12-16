@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """월하사주 만세력 엔진 자동 검증 (QuickJS 실행).
 
-1) tests/test_vectors.json 의 교차 검증 벡터(11건) — 년·월·일·시주 100% 일치
-2) 음력→양력 / 양력→음력 왕복 변환 — korean_lunar_calendar (KASI) 대조
-3) 일주 60일 연속 대조 — korean_lunar_calendar.getGapJaString()
+1) tests/test_vectors.json 의 교차 검증 벡터(11건): 년·월·일·시주 100% 일치
+2) 음력→양력 / 양력→음력 왕복 변환: korean_lunar_calendar (KASI) 대조
+3) 일주 60일 연속 대조: korean_lunar_calendar.getGapJaString()
 4) 절입 경계(1990 입춘 11:14:00) 전후 초 단위 검증
 """
 import json
 import os
 import random
+import re
 import sys
 from datetime import date, timedelta
 
@@ -53,7 +54,7 @@ def main():
         if v["korean_calendar"]["day_hangul"] and v["input"].get("timeKnown") and v["input"].get("hour", 0) >= 23:
             # KASI 달력 일진은 자정 기준 → 23시 이후 자시 전환(한국 표준 만세력 관법)과 다름이 정상
             kasi_ok = True
-            kasi_note = "(자시 전환으로 KASI 달력 일진과 다름 — 정상)"
+            kasi_note = "(자시 전환으로 KASI 달력 일진과 다름 · 정상)"
         elif v["korean_calendar"]["day_hangul"]:
             kasi = v["korean_calendar"]["day_hangul"].replace("(윤월)", "").strip()
             kasi_ok = res["pillars"]["day"]["hangul"] == kasi
@@ -116,7 +117,7 @@ def main():
         if js["pillars"]["day"]["hangul"] != kasi:
             day_bad += 1
             print("  MISMATCH", dt, js["pillars"]["day"]["hangul"], kasi)
-    print(f"  checked 120 dates across 1900–2050, mismatches={day_bad}")
+    print(f"  checked 120 dates across 1900-2050, mismatches={day_bad}")
     fails += day_bad
 
     # ---- 4. boundary seconds
@@ -135,6 +136,26 @@ def main():
     print("  dstAdjusted =", js["dstAdjusted"], "| 시주 =", js["pillars"]["hour"]["hanja"], "(11:00 기준 午時 기대)")
     if not js["dstAdjusted"] or js["pillars"]["hour"]["zhiHanzi"] != "午":
         fails += 1
+
+    # ---- 6. AI 티 나는 짝대기 0건 검사 (사용자 노출 텍스트 파일 전수)
+    print("\n== 6. em-dash / en-dash / box-drawing 짝대기 0건 검사 ==")
+    dash_re = re.compile(r"[\u2014\u2013\u2015\u2500]")
+    scan_files = [
+        "index.html", "manifest.webmanifest", "sw.js", "css/style.css",
+        "js/app.js", "js/data.js", "js/manse.js", "js/data-terms.js", "js/data-lunar.js",
+        "qa/engine-tests.html", "qa/mobile-390.html", "README.md",
+    ]
+    dash_hits = []
+    for rel in scan_files:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as fp:
+            for i, line in enumerate(fp, 1):
+                if dash_re.search(line):
+                    dash_hits.append(f"{rel}:{i}")
+    for h in dash_hits:
+        print("  DASH", h)
+    if dash_hits:
+        fails += len(dash_hits)
+    print(f"  scanned {len(scan_files)} files, dash hits={len(dash_hits)}")
 
     print("\n==== RESULT:", "ALL PASS" if fails == 0 else f"{fails} FAILURE(S)", "====")
     sys.exit(1 if fails else 0)

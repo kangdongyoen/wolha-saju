@@ -1,8 +1,8 @@
 /*
- * 월하사주 — 만세력 계산 엔진 (pure JS, no dependencies)
+ * 월하사주 만세력 계산 엔진 (pure JS, no dependencies)
  * ---------------------------------------------------------------
- * - 양력/음력(윤달) 변환: 한국천문연구원 기준 음양력 데이터 (korean_lunar_calendar, MIT) — js/data-lunar.js
- * - 24절기(12節) 절입 시각: 천문 계산 (lunar_python, MIT)을 KST(UTC+9)로 변환 — js/data-terms.js
+ * - 양력/음력(윤달) 변환: 한국천문연구원 기준 음양력 데이터 (korean_lunar_calendar, MIT) → js/data-lunar.js
+ * - 24절기(12節) 절입 시각: 천문 계산 (lunar_python, MIT)을 KST(UTC+9)로 변환 → js/data-terms.js
  * - 연주는 입춘 절입시각, 월주는 12절 절입시각 기준
  * - 일주·시주는 자시(23:00)부터 다음 날 일주로 보는 한국 표준 만세력 관법
  * - 1987~1988년 한국 서머타임 기간 출생은 표준시로 1시간 보정
@@ -51,7 +51,7 @@
   function utcDayNum(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
 
   // ------------------------------------------------- Korean lunar table
-  // Port of korean_lunar_calendar (KASI-based data, years 1000–2050).
+  // Port of korean_lunar_calendar (KASI-based data, years 1000-2050).
   var _cumL = null, _cumS = null;
 
   function lunarData(y) {
@@ -164,7 +164,7 @@
     return out;
   }
 
-  // Korean summer time (1987~1988) — clock was UTC+10 during these windows.
+  // Korean summer time (1987~1988): clock was UTC+10 during these windows.
   function kstDstOffset(y, m, d, h, mi) {
     if (y !== 1987 && y !== 1988) return 0;
     var start = (y === 1987) ? Date.UTC(1987, 4, 10, 2, 0) : Date.UTC(1988, 4, 8, 2, 0);
@@ -214,11 +214,11 @@
       if (!pillars[sp[1]]) return;
       var g = pillars[sp[1]].gan;
       if (g === swGan) {
-        out.push({ kind: '동일', pillar: sp[0], text: '丁(정화)와 같은 ' + GAN_HANZI[g] + ' — 같은 기운이 겹쳐 의욕과 주관이 강해지는 해', short: '천간 동기' });
+        out.push({ kind: '동일', pillar: sp[0], text: '丁(정화)와 같은 ' + GAN_HANZI[g] + ': 같은 기운이 겹쳐 의욕과 주관이 강해지는 해', short: '천간 동기' });
       } else if (HAP_STEM[swGan] === g) {
-        out.push({ kind: '합', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '(' + GAN_HANGUL[g] + ')' + josaPart(GAN_HANGUL[g], '과', '와') + ' 丁이 합(丁壬合木) — 인연·협력·계약이 생기는 결합', short: '丁壬합' });
+        out.push({ kind: '합', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '(' + GAN_HANGUL[g] + ')' + josaPart(GAN_HANGUL[g], '과', '와') + ' 丁이 합(丁壬合木): 인연·협력·계약이 생기는 결합', short: '丁壬합' });
       } else if (CHUNG_STEM[swGan] === g) {
-        out.push({ kind: '충', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '(' + GAN_HANGUL[g] + ')' + josaPart(GAN_HANGUL[g], '과', '와') + ' 丁이 충(丁癸沖) — 생각과 계획이 갑자기 바뀌고 말다툼이 생기기 쉬움', short: '丁癸충' });
+        out.push({ kind: '충', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '(' + GAN_HANGUL[g] + ')' + josaPart(GAN_HANGUL[g], '과', '와') + ' 丁이 충(丁癸沖): 생각과 계획이 갑자기 바뀌고 말다툼이 생기기 쉬움', short: '丁癸충' });
       }
     });
 
@@ -230,32 +230,32 @@
       var z = pillars[bp[1]].zhi;
       var zn = ZHI_HANZI[z];
       if (YUKHAP[swZhi] === z) {
-        out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 육합(' + zn + '未合) — 인간관계·계약·연애에 결합운', short: zn + '未 육합' });
+        out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 육합(' + zn + '未合): 인간관계·계약·연애에 결합운', short: zn + '未 육합' });
       }
       if (mod(z + 6, 12) === swZhi) {
-        out.push({ kind: '충', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 충(' + zn + '未沖) — 이동·변화·갈등이 크니 말과 계약서를 조심', short: zn + '未충' });
+        out.push({ kind: '충', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 충(' + zn + '未沖): 이동·변화·갈등이 크니 말과 계약서를 조심', short: zn + '未충' });
       }
       if (z === 11 || z === 3) {
         var complete = natalZhi.year === 11 || natalZhi.month === 11 || natalZhi.day === 11 || natalZhi.hour === 11;
         var hasMao = natalZhi.year === 3 || natalZhi.month === 3 || natalZhi.day === 3 || natalZhi.hour === 3;
         if (hasMao && complete) {
-          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 亥卯未 삼합 목국(木局)을 이룸 — 목표 실현과 성장의 큰 흐름', short: '亥卯未 삼합' });
+          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 亥卯未 삼합 목국(木局)을 이룸: 목표 실현과 성장의 큰 흐름', short: '亥卯未 삼합' });
         } else {
-          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 반합(亥卯未 木局의 일부) — 인연과 협업의 기운이 열림', short: zn + '未 반합' });
+          out.push({ kind: '합', pillar: bp[0], text: bp[0] + ' ' + zn + '(' + ZHI_HANGUL[z] + ')' + josaPart(ZHI_HANGUL[z], '과', '와') + ' 未가 반합(亥卯未 木局의 일부): 인연과 협업의 기운이 열림', short: zn + '未 반합' });
         }
       }
       if (z === 1) {
-        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 丑(축)' + josaPart('축', '과', '와') + ' 未가 형(丑未刑) — 고집·구설·소송수를 조심하고 문서를 꼼꼼히', short: '丑未형' });
+        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 丑(축)' + josaPart('축', '과', '와') + ' 未가 형(丑未刑): 고집·구설·소송수를 조심하고 문서를 꼼꼼히', short: '丑未형' });
       }
       if (z === 10) {
-        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 戌(술)' + josaPart('술', '과', '와') + ' 未가 형(戌未刑) — 급한 성질과 구설을 다스리며 건강을 살펴라', short: '戌未형' });
-        out.push({ kind: '파', pillar: bp[0], text: bp[0] + ' 戌(술)' + josaPart('술', '과', '와') + ' 未가 파(未戌破) — 약속·협의가 깨지지 않게 서류를 다시 확인', short: '未戌파' });
+        out.push({ kind: '형', pillar: bp[0], text: bp[0] + ' 戌(술)' + josaPart('술', '과', '와') + ' 未가 형(戌未刑): 급한 성질과 구설을 다스리며 건강을 살펴라', short: '戌未형' });
+        out.push({ kind: '파', pillar: bp[0], text: bp[0] + ' 戌(술)' + josaPart('술', '과', '와') + ' 未가 파(未戌破): 약속·협의가 깨지지 않게 서류를 다시 확인', short: '未戌파' });
       }
       if (z === 0) {
-        out.push({ kind: '해', pillar: bp[0], text: bp[0] + ' 子(자)' + josaPart('자', '과', '와') + ' 未가 해(子未害) — 가까운 사람과 오해가 생길 수 있어 대화로 풀어라', short: '子未해' });
+        out.push({ kind: '해', pillar: bp[0], text: bp[0] + ' 子(자)' + josaPart('자', '과', '와') + ' 未가 해(子未害): 가까운 사람과 오해가 생길 수 있어 대화로 풀어라', short: '子未해' });
       }
       if (z === 7) {
-        out.push({ kind: '동일', pillar: bp[0], text: bp[0] + ' 未(미)가 세운 未와 겹침(伏吟) — 같은 일이 반복·심화되며 토 기운이 강해짐', short: '未未 복음' });
+        out.push({ kind: '동일', pillar: bp[0], text: bp[0] + ' 未(미)가 세운 未와 겹침(伏吟): 같은 일이 반복·심화되며 토 기운이 강해짐', short: '未未 복음' });
       }
     });
 
@@ -263,7 +263,7 @@
     var hasChou = Object.keys(natalZhi).some(function (k) { return natalZhi[k] === 1; });
     var hasSul = Object.keys(natalZhi).some(function (k) { return natalZhi[k] === 10; });
     if (hasChou && hasSul) {
-      out.push({ kind: '형', pillar: '원국', text: '원국에 丑과 戌이 있어 세운 未까지 丑戌未 삼형을 완성 — 큰 변동과 구설을 조심', short: '丑戌未 삼형' });
+      out.push({ kind: '형', pillar: '원국', text: '원국에 丑과 戌이 있어 세운 未까지 丑戌未 삼형을 완성: 큰 변동과 구설을 조심', short: '丑戌未 삼형' });
     }
     return out;
   }
@@ -392,7 +392,7 @@
       var sameDay = termsCur.some(function (t) { return t.mm === solar.m && t.dd === solar.d; }) ||
         termsPrev.some(function (t) { return t.mm === solar.m && t.dd === solar.d; });
       if (sameDay) warnings.push('출생일이 절입(절기) 당일입니다. 시간을 모르면 월주·연주가 달라질 수 있어 정오 기준으로 계산했습니다.');
-      warnings.push('출생 시간을 모릅니다 — 시주를 제외한 6글자(연·월·일)로 계산했습니다.');
+      warnings.push('출생 시간을 모릅니다. 시주를 제외한 6글자(연·월·일)로 계산했습니다.');
     }
     if (dstAdjusted) warnings.push('1987~1988년 한국 서머타임 기간 출생으로 표준시(1시간 전)로 보정해 계산했습니다.');
 
@@ -450,30 +450,30 @@
     var g = r.sewoon;
     var dayInfo = r.dayMaster;
 
-    // line 1 — 세운 천간 십신
-    var line1 = '2027 정미년은 천간 丁(정화)이 일간 ' + dayInfo.hanzi + '(' + dayInfo.hangul + ')에게 「' + god + '」' + josaPart(god, '으로', '로') + ' 들어오는 해 — ' + godInfo.cue + '의 기운이 수면 위로 올라옵니다.';
+    // line 1: 세운 천간 십신
+    var line1 = '2027 정미년은 천간 丁(정화)이 일간 ' + dayInfo.hanzi + '(' + dayInfo.hangul + ')에게 「' + god + '」' + josaPart(god, '으로', '로') + ' 들어오는 해. ' + godInfo.cue + '의 기운이 수면 위로 올라옵니다.';
 
-    // line 2 — 합·충 관계
+    // line 2: 합·충 관계
     var rel = r.relations || [];
     var hap = rel.filter(function (x) { return x.kind === '합'; });
     var chung = rel.filter(function (x) { return x.kind === '충'; });
     var etc = rel.filter(function (x) { return x.kind === '형' || x.kind === '파' || x.kind === '해'; });
     var line2;
     if (chung.length && hap.length) {
-      line2 = hap[0].short + '의 결합운과 ' + chung[0].short + '의 변동운이 동시에 오는 해 — 사람·계약은 열리지만 이동·변경이 잦으니 큰 결정은 서두르지 마세요.';
+      line2 = hap[0].short + '의 결합운과 ' + chung[0].short + '의 변동운이 동시에 오는 해. 사람·계약은 열리지만 이동·변경이 잦으니 큰 결정은 서두르지 마세요.';
     } else if (chung.length) {
-      line2 = '원국 ' + josa(chung[0].pillar, '과', '와') + ' ' + chung[0].short + '이 겹치는 해 — 자리·관계·계획의 변동이 크니 말과 서류를 신중히 하고, 몸과 일정에 여유를 두세요.';
+      line2 = '원국 ' + josa(chung[0].pillar, '과', '와') + ' ' + chung[0].short + '이 겹치는 해. 자리·관계·계획의 변동이 크니 말과 서류를 신중히 하고, 몸과 일정에 여유를 두세요.';
     } else if (hap.length) {
-      line2 = '원국 ' + josa(hap[0].pillar, '과', '와') + ' ' + hap[0].short + '이 들어오는 해 — 인연·협업·계약의 문이 열리고, 함께하는 사람을 통해 기회가 커집니다.';
+      line2 = '원국 ' + josa(hap[0].pillar, '과', '와') + ' ' + hap[0].short + '이 들어오는 해. 인연·협업·계약의 문이 열리고, 함께하는 사람을 통해 기회가 커집니다.';
     } else if (etc.length) {
-      line2 = '원국 ' + josa(etc[0].pillar, '과', '와') + ' ' + josa(etc[0].short, '이', '가') + ' 작용하는 해 — 구설·약속·건강의 작은 틈을 세심히 살피면 큰 탈 없이 지나갑니다.';
+      line2 = '원국 ' + josa(etc[0].pillar, '과', '와') + ' ' + josa(etc[0].short, '이', '가') + ' 작용하는 해. 구설·약속·건강의 작은 틈을 세심히 살피면 큰 탈 없이 지나갑니다.';
     } else if (rel.some(function (x) { return x.kind === '동일'; })) {
-      line2 = '세운과 같은 기운이 겹치는 해 — 의욕과 주관이 강해지는 만큼 독단과 과로를 경계하면 좋습니다.';
+      line2 = '세운과 같은 기운이 겹치는 해. 의욕과 주관이 강해지는 만큼 독단과 과로를 경계하면 좋습니다.';
     } else {
-      line2 = '원국과 뚜렷한 合·沖 없이 잔잔히 흐르는 해 — 스스로 계획하고 움직이는 만큼 결과가 따라옵니다.';
+      line2 = '원국과 뚜렷한 合·沖 없이 잔잔히 흐르는 해. 스스로 계획하고 움직이는 만큼 결과가 따라옵니다.';
     }
 
-    // line 3 — 오행 균형 + 강약
+    // line 3: 오행 균형 + 강약
     var c = r.elemCounts;
     var maxE = 0, minE = 0;
     for (var i = 1; i < 5; i++) { if (c[i] > c[maxE]) maxE = i; if (c[i] < c[minE]) minE = i; }
@@ -482,9 +482,9 @@
     var line3;
     var weakE = absent.length ? ELEM_HANGUL.indexOf(absent[0]) : minE;
     if (absent.length) {
-      line3 = (r.timeKnown ? '여덟 글자에 ' : '여섯 글자에 ') + absent.map(function (e) { return e + '(' + ELEM_HANZI[ELEM_HANGUL.indexOf(e)] + ')'; }).join('·') + ' 기운이 비어 있고 ' + ELEM_HANGUL[maxE] + ' 기운이 ' + c[maxE] + '개로 가장 강합니다 — ' + ELEM_CUE[weakE] + '을 의식적으로 보강하면 운의 흐름이 매끄러워집니다(' + r.strength.label + ').';
+      line3 = (r.timeKnown ? '여덟 글자에 ' : '여섯 글자에 ') + absent.map(function (e) { return e + '(' + ELEM_HANZI[ELEM_HANGUL.indexOf(e)] + ')'; }).join('·') + ' 기운이 비어 있고 ' + ELEM_HANGUL[maxE] + ' 기운이 ' + c[maxE] + '개로 가장 강합니다. ' + ELEM_CUE[weakE] + '을 의식적으로 보강하면 운의 흐름이 매끄러워집니다(' + r.strength.label + ').';
     } else {
-      line3 = '오행은 ' + ELEM_HANGUL[maxE] + ' 기운 ' + c[maxE] + '개로 가장 강하고 ' + ELEM_HANGUL[minE] + ' 기운은 ' + c[minE] + '개로 약한 편(' + r.strength.label + ') — ' + ELEM_CUE[minE] + '을 의식적으로 보강하면 좋습니다.';
+      line3 = '오행은 ' + ELEM_HANGUL[maxE] + ' 기운 ' + c[maxE] + '개로 가장 강하고 ' + ELEM_HANGUL[minE] + ' 기운은 ' + c[minE] + '개로 약한 편(' + r.strength.label + '). ' + ELEM_CUE[minE] + '을 의식적으로 보강하면 좋습니다.';
     }
     return [line1, line2, line3];
   }

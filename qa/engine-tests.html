@@ -31,13 +31,13 @@
     <thead><tr><th>케이스</th><th>입력</th><th>엔진 결과 (년 월 일 시)</th><th>기대값 (독립 대조)</th><th>판정</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
-  <p class="note" style="margin-top:18px">추가 자동 검증: 음력↔양력 왕복 127건 · 일주 120건(KASI 일진) · 입춘 초 단위 경계 3건 · 서머타임 보정 — <code>tests/run_tests.py</code> 실행 결과 ALL PASS.</p>
+  <p class="note" style="margin-top:18px">추가 자동 검증: 음력↔양력 왕복 127건 · 일주 120건(KASI 일진) · 입춘 초 단위 경계 3건 · 서머타임 보정: <code>tests/run_tests.py</code> 실행 결과 ALL PASS.</p>
   <p><a href="../">← 월하사주로 돌아가기</a></p>
 </div>
-<script src="../js/data-lunar.js?v=1.0.4"></script>
-<script src="../js/data-terms.js?v=1.0.4"></script>
-<script src="../js/data.js?v=1.0.4"></script>
-<script src="../js/manse.js?v=1.0.4"></script>
+<script src="../js/data-lunar.js?v=1.0.5"></script>
+<script src="../js/data-terms.js?v=1.0.5"></script>
+<script src="../js/data.js?v=1.0.5"></script>
+<script src="../js/manse.js?v=1.0.5"></script>
 <script>
 (function () {
   var HPOS = { '년간': 'year', '월간': 'month', '일간': 'day', '시간': 'hour', '년주': 'year', '월주': 'month', '일주': 'day', '시주': 'hour' };
@@ -47,16 +47,16 @@
     vec.forEach(function (v) {
       var res = ManSe.getSaju(v.input);
       var p = res.pillars;
-      var got = [p.year.hanja, p.month.hanja, p.day.hanja, p.hour ? p.hour.hanja : '—'].join(' ');
+      var got = [p.year.hanja, p.month.hanja, p.day.hanja, p.hour ? p.hour.hanja : '·'].join(' ');
       var e = v.expected;
-      var exp = [e.year, e.month, e.day, e.hour || '—'].join(' ');
+      var exp = [e.year, e.month, e.day, e.hour || '·'].join(' ');
       var ok = p.year.hanja === e.year && p.month.hanja === e.month && p.day.hanja === e.day && (p.hour ? p.hour.hanja : null) === e.hour;
       if (ok) pass++; else fail++;
       rows += '<tr><td>' + v.name + '</td><td>' + JSON.stringify(v.input).replace(/"|calendar|timeKnown|gender|hour|minute|leap|^\{|\}$/g, '') + '</td><td class="hz">' + got + '</td><td class="hz">' + exp + '</td><td class="' + (ok ? 'ok' : 'ng') + '">' + (ok ? 'PASS' : 'FAIL') + '</td></tr>';
     });
     document.getElementById('rows').innerHTML = rows;
     var s = document.getElementById('summary');
-    s.textContent = (fail === 0 ? 'ALL PASS — ' : 'FAIL — ') + pass + ' / ' + vec.length + ' 케이스 년·월·일·시주 100% 일치';
+    s.textContent = (fail === 0 ? 'ALL PASS · ' : 'FAIL · ') + pass + ' / ' + vec.length + ' 케이스 년·월·일·시주 100% 일치';
     s.className = fail === 0 ? 'pass' : 'fail';
   }).catch(function (err) {
     document.getElementById('summary').textContent = '불러오기 실패: ' + err;
