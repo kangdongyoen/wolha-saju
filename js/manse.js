@@ -216,9 +216,9 @@
       if (g === swGan) {
         out.push({ kind: '동일', pillar: sp[0], text: '丁(정화)와 같은 ' + GAN_HANZI[g] + ' — 같은 기운이 겹쳐 의욕과 주관이 강해지는 해', short: '천간 동기' });
       } else if (HAP_STEM[swGan] === g) {
-        out.push({ kind: '합', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '와 丁이 합(丁壬合木) — 인연·협력·계약이 생기는 결합', short: '丁壬합' });
+        out.push({ kind: '합', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '(' + GAN_HANGUL[g] + ')' + josaPart(GAN_HANGUL[g], '과', '와') + ' 丁이 합(丁壬合木) — 인연·협력·계약이 생기는 결합', short: '丁壬합' });
       } else if (CHUNG_STEM[swGan] === g) {
-        out.push({ kind: '충', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '와 丁이 충(丁癸沖) — 생각과 계획이 갑자기 바뀌고 말다툼이 생기기 쉬움', short: '丁癸충' });
+        out.push({ kind: '충', pillar: sp[0], text: sp[0] + ' ' + GAN_HANZI[g] + '(' + GAN_HANGUL[g] + ')' + josaPart(GAN_HANGUL[g], '과', '와') + ' 丁이 충(丁癸沖) — 생각과 계획이 갑자기 바뀌고 말다툼이 생기기 쉬움', short: '丁癸충' });
       }
     });
 
@@ -466,7 +466,7 @@
     } else if (hap.length) {
       line2 = '원국 ' + josa(hap[0].pillar, '과', '와') + ' ' + hap[0].short + '이 들어오는 해 — 인연·협업·계약의 문이 열리고, 함께하는 사람을 통해 기회가 커집니다.';
     } else if (etc.length) {
-      line2 = '원국 ' + josa(etc[0].pillar, '과', '와') + ' ' + etc[0].short + '이 작용하는 해 — 구설·약속·건강의 작은 틈을 세심히 살피면 큰 탈 없이 지나갑니다.';
+      line2 = '원국 ' + josa(etc[0].pillar, '과', '와') + ' ' + josa(etc[0].short, '이', '가') + ' 작용하는 해 — 구설·약속·건강의 작은 틈을 세심히 살피면 큰 탈 없이 지나갑니다.';
     } else if (rel.some(function (x) { return x.kind === '동일'; })) {
       line2 = '세운과 같은 기운이 겹치는 해 — 의욕과 주관이 강해지는 만큼 독단과 과로를 경계하면 좋습니다.';
     } else {

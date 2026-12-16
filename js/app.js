@@ -322,6 +322,7 @@
     // relations
     var rels = res.relations || [];
     var seen = {};
+    var seenText = {};
     var tags = '';
     var list = '';
     rels.forEach(function (r) {
@@ -329,7 +330,7 @@
       if (seen[key]) return;
       seen[key] = 1;
       tags += '<span class="tag ' + (KIND_CLASS[r.kind] || 'same') + '">' + escapeHtml(r.short) + ' · ' + escapeHtml(r.pillar) + '</span>';
-      list += '<li>' + escapeHtml(r.text) + '</li>';
+      if (!seenText[r.text]) { seenText[r.text] = 1; list += '<li>' + escapeHtml(r.text) + '</li>'; }
     });
     if (!rels.length) {
       tags = '<span class="tag same">원국과 직접 合·沖·刑 없음</span>';
