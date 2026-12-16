@@ -97,6 +97,6 @@
       email: '01091433368z@gmail.com'
     },
     siteUrl: 'https://kangdongyoen.github.io/wolha-saju/',
-    version: '1.0.0'
+    version: '1.0.1'
   };
 })(typeof window !== 'undefined' ? window : globalThis);

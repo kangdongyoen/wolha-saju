@@ -1,19 +1,21 @@
 /* 월하사주 service worker — app-shell cache for offline PWA */
-var VERSION = 'wolha-saju-v1.0.0';
+var VERSION = 'wolha-saju-v1.0.1';
 var ASSETS = [
   './',
   './index.html',
-  './css/style.css?v=1.0.0',
-  './js/data-lunar.js',
-  './js/data-terms.js',
-  './js/data.js',
-  './js/manse.js',
-  './js/app.js?v=1.0.0',
+  './css/style.css?v=1.0.1',
+  './js/data-lunar.js?v=1.0.1',
+  './js/data-terms.js?v=1.0.1',
+  './js/data.js?v=1.0.1',
+  './js/manse.js?v=1.0.1',
+  './js/app.js?v=1.0.1',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './qa/engine-tests.html'
+
 ];
 
 self.addEventListener('install', function (event) {

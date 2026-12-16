@@ -553,6 +553,7 @@
     if (!state.result) return;
     var canvas;
     try { canvas = drawShareCard(state.result); } catch (e) { toast('이미지를 만들지 못했습니다.'); return; }
+    window.__wolhaLastCanvas = canvas; // QA/증빙용 참조
     canvas.toBlob(function (blob) {
       if (!blob) { toast('이미지를 만들지 못했습니다.'); return; }
       var file = null;

@@ -446,7 +446,7 @@
     var dayInfo = r.dayMaster;
 
     // line 1 — 세운 천간 십신
-    var line1 = '2027 정미년은 천간 丁(정화)이 일간 ' + dayInfo.hanzi + '(' + dayInfo.hangul + ')에게 「' + god + '」' + (god === '겁재' || god === '편재' || god === '정재' ? '로' : '으로') + ' 들어오는 해 — ' + godInfo.cue + '의 기운이 수면 위로 올라옵니다.';
+    var line1 = '2027 정미년은 천간 丁(정화)이 일간 ' + dayInfo.hanzi + '(' + dayInfo.hangul + ')에게 「' + god + '」' + josa(god, '으로', '로').slice(god.length) + ' 들어오는 해 — ' + godInfo.cue + '의 기운이 수면 위로 올라옵니다.';
 
     // line 2 — 합·충 관계
     var rel = r.relations || [];
@@ -477,7 +477,7 @@
     var line3;
     var weakE = absent.length ? ELEM_HANGUL.indexOf(absent[0]) : minE;
     if (absent.length) {
-      line3 = '여덟 글자에 ' + absent.map(function (e) { return e + '(' + ELEM_HANZI[ELEM_HANGUL.indexOf(e)] + ')'; }).join('·') + ' 기운이 비어 있고 ' + ELEM_HANGUL[maxE] + ' 기운이 ' + c[maxE] + '개로 가장 강합니다 — ' + ELEM_CUE[weakE] + '을 의식적으로 보강하면 운의 흐름이 매끄러워집니다(' + r.strength.label + ').';
+      line3 = (r.timeKnown ? '여덟 글자에 ' : '여섯 글자에 ') + absent.map(function (e) { return e + '(' + ELEM_HANZI[ELEM_HANGUL.indexOf(e)] + ')'; }).join('·') + ' 기운이 비어 있고 ' + ELEM_HANGUL[maxE] + ' 기운이 ' + c[maxE] + '개로 가장 강합니다 — ' + ELEM_CUE[weakE] + '을 의식적으로 보강하면 운의 흐름이 매끄러워집니다(' + r.strength.label + ').';
     } else {
       line3 = '오행은 ' + ELEM_HANGUL[maxE] + ' 기운 ' + c[maxE] + '개로 가장 강하고 ' + ELEM_HANGUL[minE] + ' 기운은 ' + c[minE] + '개로 약한 편(' + r.strength.label + ') — ' + ELEM_CUE[minE] + '을 의식적으로 보강하면 좋습니다.';
     }
