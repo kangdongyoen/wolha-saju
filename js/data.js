@@ -89,14 +89,14 @@
   root.SAJU_CONFIG = {
     brand: '월하사주',
     brandEn: 'WOLHA SAJU',
-    price: '9,900원',
+    price: '$7.99',
     productName: '2027 신년운세 12개월·재물·사업·애정 상세 PDF 리포트',
     links: {
       kmong: '',      // 크몽 상품 URL (예: https://kmong.com/gig/...)
-      gumroad: '',    // 검로드 상품 URL
+      gumroad: 'https://3948226864941.gumroad.com/l/wolha-saju-2027',    // 검로드 상품 URL
       email: '01091433368z@gmail.com'
     },
     siteUrl: 'https://kangdongyoen.github.io/wolha-saju/',
-    version: '1.0.5'
+    version: '1.0.6'
   };
 })(typeof window !== 'undefined' ? window : globalThis);

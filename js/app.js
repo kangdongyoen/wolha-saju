@@ -624,17 +624,17 @@
       desc = '검로드 상품 페이지를 곧 오픈합니다. 지금 문의하시면 오픈 즉시 안내드리고, 원하시면 이메일로 먼저 신청·안내해 드려요.';
     } else {
       title = '2027 신년운세 상세 리포트 문의';
-      desc = '아래 버튼을 누르면 내 사주 요약이 담긴 문의 메일이 열립니다. 9,900원 상세 PDF 리포트(12개월·재물·사업·애정)를 받으실 수 있도록 안내드릴게요.';
+      desc = '아래 버튼을 누르면 내 사주 요약이 담긴 문의 메일이 열립니다. 월하사주 2027 상세 PDF 리포트(34쪽) 안내를 받으실 수 있습니다.';
     }
     $('#sheet-title').textContent = title;
     $('#sheet-desc').textContent = desc;
     subject = encodeURIComponent('[월하사주] 2027 신년운세 상세 PDF 리포트 문의');
     var summary = res ? shareSummaryText(res).split('\n').slice(0, 6).join('\n') : '';
-    body = encodeURIComponent('안녕하세요, 월하사주 2027 신년운세 상세 PDF 리포트(9,900원)를 신청·문의합니다.\n\n' + summary + '\n\n결제·전달 방법을 안내해 주세요.');
+    body = encodeURIComponent('안녕하세요, 월하사주 2027 신년운세 상세 PDF 리포트를 신청·문의합니다.\n\n' + summary + '\n\n결제·전달 방법을 안내해 주세요.');
     var mailto = 'mailto:' + (links.email || '01091433368z@gmail.com') + '?subject=' + subject + '&body=' + body;
     var actions = '<a class="btn gold" href="' + mailto + '">문의 메일 보내기</a>' +
       '<button type="button" class="btn soft" id="sheet-copy">사주 요약 복사</button>' +
-      '<p class="sheet-meta">가격 9,900원 · PDF 20페이지 분량 · 상품 오픈 시 크몽·검로드 링크로 바로 연결됩니다.</p>';
+      '<p class="sheet-meta">가격 $7.99 (약 10,800원) · PDF 34쪽 · 검로드에서 바로 결제·다운로드할 수 있습니다.</p>';
     $('#sheet-actions').innerHTML = actions;
     $('#sheet').hidden = false;
     document.body.style.overflow = 'hidden';
