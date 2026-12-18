@@ -23,8 +23,9 @@
   }
 
   // ------------------------------------------------------------ selects
-  function fillSelect(sel, from, to, fmt, selected) {
+  function fillSelect(sel, from, to, fmt, selected, placeholder) {
     var html = '';
+    if (placeholder) html += '<option value="">' + placeholder + '</option>';
     for (var i = from; i <= to; i++) {
       html += '<option value="' + i + '"' + (i === selected ? ' selected' : '') + '>' + fmt(i) + '</option>';
     }
@@ -32,9 +33,10 @@
   }
 
   function initForm() {
-    fillSelect($('#byear'), 1900, 2050, function (y) { return y + '년'; }, 1991);
-    fillSelect($('#bmonth'), 1, 12, function (m) { return m + '월'; }, 10);
-    fillSelect($('#bday'), 1, 31, function (d) { return d + '일'; }, 3);
+    /* 생년월일은 비워 두고 방문자가 직접 고른다 (특정인의 생일을 기본값으로 넣지 않는다) */
+    fillSelect($('#byear'), 1900, 2050, function (y) { return y + '년'; }, null, '연도');
+    fillSelect($('#bmonth'), 1, 12, function (m) { return m + '월'; }, null, '월');
+    fillSelect($('#bday'), 1, 31, function (d) { return d + '일'; }, null, '일');
     fillSelect($('#bhour'), 0, 23, function (h) {
       var zhi = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'][Math.floor(((h + 1) % 24) / 2)];
       return (h < 10 ? '0' : '') + h + '시 (' + zhi + ')';
@@ -45,10 +47,16 @@
   }
 
   function rebuildDays() {
-    var y = parseInt($('#byear').value, 10);
-    var m = parseInt($('#bmonth').value, 10);
+    var yRaw = $('#byear').value;
+    var mRaw = $('#bmonth').value;
     var daySel = $('#bday');
-    var prev = parseInt(daySel.value, 10) || 1;
+    var prev = parseInt(daySel.value, 10) || null;
+    if (!yRaw || !mRaw) {
+      fillSelect(daySel, 1, 31, function (d) { return d + '일'; }, prev, '일');
+      return;
+    }
+    var y = parseInt(yRaw, 10);
+    var m = parseInt(mRaw, 10);
     var max = 31;
     try {
       if (state.calendar === 'lunar') {
@@ -59,7 +67,7 @@
         max = ManSe.solarMonthDays(y, m);
       }
     } catch (e) { max = 31; }
-    fillSelect(daySel, 1, max, function (d) { return d + '일'; }, Math.min(prev, max));
+    fillSelect(daySel, 1, max, function (d) { return d + '일'; }, prev ? Math.min(prev, max) : null, '일');
   }
 
   function syncLeap() {
@@ -68,6 +76,12 @@
     var chk = $('#leap');
     if (state.calendar !== 'lunar') { field.hidden = true; chk.checked = false; return; }
     field.hidden = false;
+    if (!$('#byear').value || !$('#bmonth').value) {
+      chk.disabled = true;
+      chk.checked = false;
+      hint.hidden = true;
+      return;
+    }
     var y = parseInt($('#byear').value, 10);
     var m = parseInt($('#bmonth').value, 10);
     var lp = 0;
@@ -127,9 +141,12 @@
   }
 
   function readForm() {
-    var y = parseInt($('#byear').value, 10);
-    var m = parseInt($('#bmonth').value, 10);
-    var d = parseInt($('#bday').value, 10);
+    var yRaw = $('#byear').value, mRaw = $('#bmonth').value, dRaw = $('#bday').value;
+    if (!yRaw || !mRaw || !dRaw) return null;
+    var y = parseInt(yRaw, 10);
+    var m = parseInt(mRaw, 10);
+    var d = parseInt(dRaw, 10);
+    if (!y || !m || !d) return null;
     var unknown = $('#unknown-time').checked;
     return {
       calendar: state.calendar,
@@ -152,6 +169,10 @@
   function runFromForm(scroll) {
     var input = readForm();
     showError(null);
+    if (!input) {
+      showError('출생 연도·월·일을 선택해 주세요.');
+      return;
+    }
     var res;
     try {
       res = ManSe.getSaju(input);
